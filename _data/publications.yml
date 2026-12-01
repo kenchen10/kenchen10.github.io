@@ -61,6 +61,8 @@ wavefront formation offers a promising bridge for grounding depth foundation mod
     }
 
 - id: tmometric
+  short_title: "Tone Mapping Metrics"
+  highlightvideo: "tmometric_highlight.mp4"
   areas: [software, perception]
   title: "Adapting Quality Metrics to Tone Mapping"
   venue: ACM SIGGRAPH
@@ -231,7 +233,7 @@ We applied the model in a realistic VR scenario with free exploration of 360° v
   year: 2026
   description: "Routing text prompts to different text-to-image models can save on compute time."
   project_page: "projects/catimage/index.html"
-  github: 
+  github: winglicopy/CATImage
   pdf: assets/papers/2026_tmlr_li_main.pdf
   image: catimg-long.png
   tag: "#F6BEFF"
@@ -278,6 +280,7 @@ these models alone."
     }
 
 - id: mlpea
+  short_title: "ML-PEA"
   areas: [hardware, software, perception]
   title: "ML-PEA: Machine Learning-Based Perceptual Algorithms for Display Power Optimization"
   venue: Eurographics
@@ -326,10 +329,11 @@ these models alone."
     }
 
 - id: wihdirectview
+  short_title: "What is HDR? (Direct View)"
   areas: [hardware, perception]
   title: "Perceptual Impact of Peak Luminance and Contrast in Direct View HDR Display"
   venue: IS&T HVEI
-  is_selected: true
+  is_selected: false
   year: 2026
   description: "A follow-up to our 'What is HDR?' paper, adapted for direct-view displays."
   project_page: "projects/wihdirectview/index.html"
@@ -480,6 +484,7 @@ towards applications such as deepfake detection."
     }
 
 - id: sig25
+  short_title: "What is HDR?"
   areas: [hardware, perception]
   title: "What is HDR? Perceptual Impact of Luminance and Contrast in Immersive Displays"
   venue: ACM SIGGRAPH
@@ -569,6 +574,7 @@ display (HMD). Our model helps provide guidance for future display design,
 and helps standardize the understanding of HDR."
 
 - id: imggs
+  short_title: "Image-GS"
   areas: [software]
   title: "Image-GS: Content-Adaptive Image Representation via 2D Gaussians"
   venue: ACM SIGGRAPH
@@ -641,13 +647,14 @@ Our method achieves superior visual fidelity over state-of-the-art neural image 
 run-time efficiency, which we demonstrate in machine vision and image restoration tasks."
 
 - id: oe25
+  short_title: "Neural Hologram View Synthesis"
   areas: [hardware, software]
   title: "View Synthesis for 3D Computer-Generated Holograms Using Deep Neural Fields"
   venue: Optics Express
   venue_long: 
   year: 2025
   showyear:
-  is_selected: true
+  is_selected: false
   description: "Neural networks are trained to efficiently infer 3D holograms at novel scene views."
   project_page: "projects/oe25/index.html"
   github: 
@@ -857,6 +864,7 @@ Our result is the Neural Holographic Field: the first artificial-neural-network-
 # of BlendFusion across both objective and subjective evaluations."
 
 - id: sig24
+  short_title: "PEA-PODs"
   areas: [hardware, perception]
   title: "<b style='color:#4CBB17;'>PEA-PODs</b>: <b style='color:#4CBB17;'>P</b>erceptual <b style='color:#4CBB17;'>E</b>valuation of <b style='color:#4CBB17;'>A</b>lgorithms for <b style='color:#4CBB17;'>P</b>ower <b style='color:#4CBB17;'>O</b>ptimization in XR <b style='color:#4CBB17;'>D</b>isplay<b style='color:#4CBB17;'>s</b>"
   venue: ACM SIGGRAPH
@@ -934,12 +942,13 @@ The resulting JOD-to-Milliwatt transfer function provides a first-of-its-kind lo
 Finally, we leverage our study data and power models to address important display power applications like the choice of display primary, power implications of eye tracking, and more."
 
 - id: asplos24
+  short_title: "Color-Aware Image Encoding"
   areas: [hardware, software, perception]
   title: "Exploiting Human Color Discrimination for Memory- and Energy-Efficient Image Encoding in Virtual Reality"
   venue: ACM ASPLOS
   # venue_long: Architectural Support for Programming Languages and Operating Systems
   doi: 10.1145/3617232.3624860
-  is_selected: true
+  is_selected: false
   year: 2024
   description: "A DRAM traffic compression scheme via peripheral color modulation."
   project_page: "projects/asplos24/index.html"
@@ -1096,6 +1105,7 @@ Leveraging electromyography devices, we measure, model, and predict users' neck 
 
 
 - id: vrenergy
+  short_title: "Color Foveation"
   areas: [hardware, software, perception]
   title: "Color-Perception-Guided Display Power Reduction for Virtual Reality"
   affiliation_images:

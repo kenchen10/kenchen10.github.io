@@ -85,6 +85,35 @@ icons: true
 </header>
 
 <main class="home-main">
+  {%- comment -%} Selected papers: one row of cards, each a highlight clip (or the thumbnail) with a short name, venue and one-line TL;DR. {%- endcomment -%}
+  {%- assign selected_pubs = site.data.publications | where: "is_selected", true %}
+  <section class="selected-papers">
+    <div class="section-header-row">
+      <h2 class="heading">Selected Papers</h2>
+      <span class="selected-nav">
+        <button type="button" data-dir="-1" aria-label="Previous papers"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" data-dir="1" aria-label="More papers"><i class="fas fa-chevron-right"></i></button>
+      </span>
+    </div>
+    <hr class="rule">
+    <div class="selected-row">
+      {%- for pub in selected_pubs %}
+      <a class="selected-card" href="{{ pub.project_page }}">
+        <div class="selected-media">
+          {%- if pub.highlightvideo %}
+          <video playsinline autoplay loop muted preload="metadata" poster="images/{{ pub.image }}"><source src="images/{{ pub.highlightvideo | uri_escape }}" type="video/mp4"></video>
+          {%- else %}
+          <img loading="lazy" decoding="async" src="images/{{ pub.image }}" alt="">
+          {%- endif %}
+        </div>
+        <div class="selected-name">{{ pub.short_title | default: pub.title }}</div>
+        <div><span class="venue-pill">{{ pub.venue }} {{ pub.year }}</span></div>
+        <div class="selected-tldr">{{ pub.description }}</div>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
   {%- comment -%} Research Threads: papers over time across three areas (see assets/research-map.js). {%- endcomment -%}
   {%- assign map_papers = site.data.publications | where_exp: "p", "p.hide == nil" | where_exp: "p", "p.workshop == nil" -%}
   {%- assign map_posters = site.data.otherpubs | where_exp: "p", "p.hide" -%}
@@ -223,6 +252,29 @@ icons: true
       const button = e.target.closest('.section-toggle');
       if (button) show(button.dataset.target);
     });
+  })();
+
+  // Selected Papers arrows: scroll the row by one card, and dim an arrow at the row's end
+  (function () {
+    const row = document.querySelector('.selected-row');
+    const [prev, next] = document.querySelectorAll('.selected-nav button');
+    const update = () => {
+      prev.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    };
+    document.querySelector('.selected-nav').addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      // Jump to the next/previous card's own position, so scroll snapping can't undo the move
+      const cards = [...row.querySelectorAll('.selected-card')];
+      const offsets = cards.map(c => c.offsetLeft - cards[0].offsetLeft);
+      const current = offsets.reduce((best, x, i) => Math.abs(x - row.scrollLeft) < Math.abs(offsets[best] - row.scrollLeft) ? i : best, 0);
+      const target = Math.max(0, Math.min(cards.length - 1, current + Number(button.dataset.dir)));
+      row.scrollTo({ left: offsets[target], behavior: 'smooth' });
+    });
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   })();
 
   // "cite" chip: copy the paper's BibTeX

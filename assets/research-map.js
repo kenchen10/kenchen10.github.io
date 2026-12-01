@@ -63,14 +63,16 @@
         const ys = lanes.map(k => LANE_Y[k]);
         const g = el('a', { href: p.url || '#', class: 'threads-strand' + (p.poster ? ' poster' : '') + (p.selected ? ' selected' : ''),
                             'aria-label': `${p.title} (${p.venue})${p.selected ? ', selected paper' : ''}` }, svg);
-        el('rect', { x: x - step / 2, y: 4, width: step, height: YEAR_Y - 16, class: 'threads-hit' }, g);
         if (p.selected) {
           const r = Math.min(11, step / 2 - 1);
           el('rect', { x: x - r, y: Math.min(...ys) - r, width: 2 * r, height: Math.max(...ys) - Math.min(...ys) + 2 * r, rx: r, class: 'threads-selected' }, g);
         }
         if (ys.length > 1) el('line', { x1: x, x2: x, y1: Math.min(...ys), y2: Math.max(...ys), class: 'threads-link' }, g);
-        lanes.forEach(k =>
-          el('circle', { cx: x, cy: LANE_Y[k], r: 6, fill: p.poster ? '#fff' : AREAS[k].color, stroke: AREAS[k].color }, g));
+        lanes.forEach(k => {
+          el('circle', { cx: x, cy: LANE_Y[k], r: 6, fill: p.poster ? '#fff' : AREAS[k].color, stroke: AREAS[k].color, class: 'threads-dot' }, g);
+          // Invisible, slightly larger target so the dot is easy to hit; only dots respond to the mouse
+          el('circle', { cx: x, cy: LANE_Y[k], r: Math.max(6, Math.min(10, step / 2)), class: 'threads-hit' }, g);
+        });
         g.paper = p;
         g.cx = x;
         strands.push(g);
@@ -87,6 +89,7 @@
 
     strands.forEach(g => {
       g.addEventListener('mouseenter', () => show(g));
+      g.addEventListener('mouseleave', hideSoon);
       g.addEventListener('focus', () => show(g));
       // Touch: first tap shows the paper, a second tap on the same strand opens it
       g.addEventListener('click', e => { if (touch && active !== g) { e.preventDefault(); show(g); } });
@@ -94,7 +97,7 @@
   }
 
   // Highlighting and the floating card
-  let active = null, touch = false;
+  let active = null, touch = false, hideTimer;
   const focus = match => {
     root.classList.toggle('threads-focus', !!match);
     strands.forEach(g => {
@@ -103,6 +106,7 @@
     });
   };
   function show(g) {
+    clearTimeout(hideTimer);
     active = g;
     root.dataset.area = '';
     focus(p => p === g.paper);
@@ -122,7 +126,11 @@
     tip.style.top = (scroller.offsetTop + lowest + 16) + 'px';
     tip.style.setProperty('--arrow-x', Math.max(16, Math.min(tip.offsetWidth - 16, dotX - left)) + 'px');
   }
-  function hide() { active = null; tip.hidden = true; restore(); }
+  function hide() { clearTimeout(hideTimer); active = null; tip.hidden = true; restore(); }
+  // Leaving a dot: wait a moment so the pointer can cross the gap to the card and click its link
+  function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 150); }
+  tip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  tip.addEventListener('mouseleave', hideSoon);
   // Back to the resting state: the chosen lane stays highlighted while it filters the list
   function restore() {
     root.dataset.area = laneFilter || '';
@@ -131,7 +139,7 @@
 
   scroller.addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; });
   chart.addEventListener('mouseleave', hide);
-  document.addEventListener('pointerdown', e => { if (active && !chart.contains(e.target)) hide(); });
+  document.addEventListener('pointerdown', e => { if (active && !e.target.closest('.threads-strand, .threads-tip')) hide(); });
   scroller.addEventListener('scroll', () => { if (active) show(active); });
 
   // Hovering a lane name highlights every paper in that area
