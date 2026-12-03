@@ -26,7 +26,7 @@ If you later change `Code.gs`, use *Deploy → Manage deployments → Edit → N
 
 - **Duplicates:** only the first submission per player, game and puzzle counts, so re-pasting does nothing.
 - **Per-game boards:** average result (Wordle guesses with X = 7, Krillion points, Poople steps), best result, wins (outright or tied 1st with 2+ players) and games played.
-- **Overall, Points mode** (default): on every puzzle, 1st/2nd/3rd among friends who played it get 3/2/1 points (configurable in `config.js`). This rewards both playing and doing well.
+- **Overall, Points mode** (default): on every puzzle at least 3 friends played, 1st–5th get 10/7/5/2/1 points (`placementPoints` and `minPlayersForPoints` in `config.js`). This rewards both playing and doing well.
 - **Time ranges:** this season (the default), today, last 7 days, last 30 days, all time or any past season. Dates come from the puzzle number (Wordle, Krillion), otherwise from the submission date.
 
 ## Seasons
@@ -34,7 +34,7 @@ If you later change `Code.gs`, use *Deploy → Manage deployments → Edit → N
 Each calendar month is a season, and the boards start over on the 1st. Nothing is stored or deleted: a season is worked out from the same raw results, so every past season, and all time, stays available. Settings are in `seasons` in `config.js`; remove that block to turn seasons off.
 
 - **Which season a result counts in:** the month of the puzzle's own date, which is the same for everyone. Friends in different time zones always meet on a puzzle in the same season, even when one of them plays December 1's puzzle on the evening of November 30.
-- **Season points:** like Points mode, except that a puzzle only one person played earns nothing. Ties on points go to the player with more wins, then the place is shared. Today, 7 days, 30 days, all time, Daily and Weekly keep the normal points.
+- **Season points:** like Points mode, but with each season's own rules from `seasons.rules` (Season 1: 3/2/1 on puzzles 2+ friends played; from December 2026: 10/7/5/2/1 on puzzles 3+ friends played). Ties on points go to the player with more wins, then the place is shared. Today, 7 days, 30 days, all time, Daily and Weekly use the top-level points.
 - **Late results** for a month's puzzles count for `graceDays` (2) days of the next month, by the player's own clock. The season becomes final at 12:00 UTC on the 3rd, when the 2nd is over everywhere on Earth. Anything later counts for all time only.
 - **Resets:** points, wins, win %, each game's board, the charts, and the season rating (everyone starts again at 1000). **Doesn't reset:** all-time rating, streaks, hot streaks, records, badges, form, luck and rivalries.
 - **👑 Seasons tab:** podium, standings, season badges, game champions and the hall of fame. The champion wears a 👑 until the next season is final, and profiles show medals from finished seasons.

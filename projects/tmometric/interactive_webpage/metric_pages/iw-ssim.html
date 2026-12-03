@@ -1,257 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IW-SSIM: Metric Results · Adapting Quality Metrics to Tone Mapping</title>
+<link rel="stylesheet" href="../shared/subpage.css">
+</head>
+<body>
+<div class="page">
 
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <meta charset="utf-8">
+  <nav class="topnav" aria-label="Metrics">
+    <a href="../index.html#results">← Supplementary results</a>
+    <label class="jump">Go to metric
+      <select class="metric-select" onchange="location.href = this.value"><option value="ahiq.html">AHIQ</option><option value="brisque.html">BRISQUE</option><option value="cgvqm.html">CGVQM</option><option value="cie-e-2000.html">CIE ΔE 2000</option><option value="civdm.html">CIVDM</option><option value="ckdr.html">CKDR</option><option value="clip-iqa.html">CLIP-IQA</option><option value="colorvideovdp.html">ColorVideoVDP</option><option value="colorvideovdp-tm.html">ColorVideoVDP-tm</option><option value="dists.html">DISTS</option><option value="dss.html">DSS</option><option value="e-sitp.html">E-SITP</option><option value="fftmi.html">FFTMI</option><option value="flip.html">FLIP</option><option value="fsim.html">FSIM</option><option value="fsimc.html">FSIMc</option><option value="fsitm.html">FSITM</option><option value="fsitm-tmqi.html">FSITM-TMQI</option><option value="gmsd.html">GMSD</option><option value="haarpsi.html">HaarPSI</option><option value="hdr-flip.html">HDR-FLIP</option><option value="hdr-vdp-3.html">HDR-VDP-3</option><option value="hyab.html">HyAB</option><option value="ictcp.html">ICtCp</option><option value="iqt.html">IQT</option><option value="iw-ssim.html" selected>IW-SSIM</option><option value="lpips-alexnet.html">LPIPS (AlexNet)</option><option value="lpips-vgg.html">LPIPS (VGG)</option><option value="maniqa.html">MANIQA</option><option value="mdsi.html">MDSI</option><option value="milo.html">MILO</option><option value="ms-gmsd.html">MS-GMSD</option><option value="ms-ssim.html">MS-SSIM</option><option value="ms-swd.html">MS-SWD</option><option value="musiq.html">MUSIQ</option><option value="niqe.html">NIQE</option><option value="nlpd.html">NLPD</option><option value="pieapp.html">PieAPP</option><option value="piqe.html">PIQE</option><option value="psnr-rgb.html">PSNR (RGB)</option><option value="psnr-y.html">PSNR (Y)</option><option value="s-de-2000.html">S-DE-2000</option><option value="scielab.html">sCIELab</option><option value="ssim.html">SSIM</option><option value="st-lpips-alexnet.html">ST-LPIPS (AlexNet)</option><option value="strred.html">STRRED</option><option value="tmqi.html">TMQI</option><option value="topiq.html">TOPIQ</option><option value="topiq-nr.html">TOPIQ-NR</option><option value="vif.html">VIF</option><option value="vmaf.html">VMAF</option><option value="vsi.html">VSI</option><option value="wadiqam.html">WaDIQaM</option></select>
+    </label>
+  </nav>
 
-    <link rel="stylesheet"
-    href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
-
-    <style>
-    html {
-        scroll-behavior: smooth;
-    }
-    body {
-        margin: 0;
-        padding: 20px;
-        font-family: 'LinBiolinum', system-ui, -apple-system, sans-serif;
-    }
-    .dataTables_wrapper {
-        width: 100%;
-    }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    th, td {
-        padding: 6px 8px;
-        font-size: 12px;
-        word-wrap: break-word;
-        border-bottom: 1px solid rgba(0,0,0,0.15);
-        text-align: center;
-        vertical-align: middle;
-    }
-    td:first-child, th:first-child {
-        text-align: left;
-    }
-    #results {
-        table-layout: fixed;
-        width: 100%;      /* required for fixed layout to take effect */
-    }
-
-    #results th:nth-child(5n+1),
-    #results td:nth-child(5n+1) {
-        border-right: 2px solid #000;
-    }
-
-    @font-face {
-        font-family: 'LinBiolinum';
-        src: url('../fonts/LinBiolinum_R.otf') format('opentype');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-
-    @font-face {
-        font-family: 'LinBiolinum';
-        src: url('../fonts/LinBiolinum_B.otf') format('opentype');
-        font-weight: 700;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'LinBiolinum';
-        src: url('../fonts/LinBiolinum_RI.otf') format('opentype');
-        font-weight: 400;
-        font-style: italic;
-    }
-    hr {
-        border: none;
-        height: 1px;
-        background: rgba(0,0,0,0.25);
-        margin: 24px 0;
-    }
-    a {
-        color: #1a73e8; /* your custom color */
-        text-decoration: none; /* optional: remove underline */
-    }
-
-    /* Hover / focus color */
-    a:hover,
-    a:focus {
-        color: #155ab6; /* slightly darker or different on hover */
-    }
-
-    /* Do NOT change color on visited or active */
-    a:visited,
-    a:active {
-        color: #1a73e8;  /* same as normal color */
-    }
-    .stimuli-grid {
-        display: grid;
-        grid-template-columns: 100px repeat(5, 1fr); /* label + images */
-        gap: 10px;
-        align-items: center;
-        max-width: 1200px;
-        margin: 0 auto 32px auto;
-    }
-
-    .stimuli-grid .col-label {
-        text-align: center;
-        font-weight: 600;
-    }
-
-    .stimuli-grid .row-label {
-        text-align: right;
-        padding-right: 8px;
-        font-weight: 600;
-    }
-
-    .stimuli-grid img {
-        width: 100%;
-        height: auto;
-    }
-
-    .figure-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr); /* adjust */
-        gap: 8px;
-        align-items: start;   /* IMPORTANT */
-    }
-
-    .figure-grid figure {
-        margin: 0;
-    }
-    .page {
-        max-width: 1200px;   /* adjust for your layout */
-        margin: 0 auto;      /* centers horizontally */
-        padding: 16px;
-    }
-
-    </style>
-    <body>
-    <div class="page">
-    
-        <hr>
-        <h2 id="iw-ssim">IW-SSIM <a href="../index.html">[⬅]</a></h2>
-        <hr>
-    
-
-            <h3>LUNAM TM Image Quality Dataset:</h3>
-            <div style="display: flex; justify-content: center; align-items: center;">
-        
-
-                <img src="../plots/IW-SSIM_PU_TMIQD.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PU_srgb_TMIQD.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PQ_srgb_TMIQD.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_mu_srgb_TMIQD.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_linear_srgb_TMIQD.png" style="max-width:20%;">
-            
-
-            </div>
-        
-
-            <h3>Linköping TM HDR Video Dataset:</h3>
-            <div style="display: flex; justify-content: center; align-items: center;">
-        
-
-                <img src="../plots/IW-SSIM_PU_Eilertsen.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PU_srgb_Eilertsen.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PQ_srgb_Eilertsen.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_mu_srgb_Eilertsen.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_linear_srgb_Eilertsen.png" style="max-width:20%;">
-            
-
-            </div>
-        
-
-            <h3>LIVE TM HDR Database:</h3>
-            <div style="display: flex; justify-content: center; align-items: center;">
-        
-
-                <img src="../plots/IW-SSIM_PU_LiveHDRTMO.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PU_srgb_LiveHDRTMO.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PQ_srgb_LiveHDRTMO.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_mu_srgb_LiveHDRTMO.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_linear_srgb_LiveHDRTMO.png" style="max-width:20%;">
-            
-
-            </div>
-        
-
-            <h3>What is HDR?:</h3>
-            <div style="display: flex; justify-content: center; align-items: center;">
-        
-
-                <img src="../plots/IW-SSIM_PU_WIH.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PU_srgb_WIH.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PQ_srgb_WIH.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_mu_srgb_WIH.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_linear_srgb_WIH.png" style="max-width:20%;">
-            
-
-            </div>
-        
-
-            <h3>Our Dataset:</h3>
-            <div style="display: flex; justify-content: center; align-items: center;">
-        
-
-                <img src="../plots/IW-SSIM_PU_Ours.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PU_srgb_Ours.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_PQ_srgb_Ours.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_mu_srgb_Ours.png" style="max-width:20%;">
-            
-
-                <img src="../plots/IW-SSIM_linear_srgb_Ours.png" style="max-width:20%;">
-            
-
-            </div>
-        
-
-        <br><br>
-    
+  <header>
+    <h1><span class="kicker">Metric results</span>IW-SSIM</h1>
+    <div class="prevnext">
+      <a href="iqt.html">← IQT</a>
+      <a href="lpips-alexnet.html">LPIPS (AlexNet) →</a>
     </div>
-    </body>
-    </html>
-    
+  </header>
+
+  <section>
+    <h2>Spearman correlation</h2>
+    <p class="lede">Correlation between IW-SSIM predictions and subjective scores, per dataset and display encoding (higher is better; the best encoding for each dataset is bold).</p>
+    <div class="summary-wrap"><table class="summary"><thead><tr><th></th><th scope="col"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</th><th scope="col"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</th><th scope="col"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</th><th scope="col"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</th><th scope="col"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</th></tr></thead><tbody><tr class="mean"><th scope="row">Mean</th><td class="best">0.699</td><td class="">0.398</td><td class="">0.381</td><td class="">0.422</td><td class="">0.355</td></tr><tr class=""><th scope="row">LUNAM</th><td class="best">0.746</td><td class="">0.165</td><td class="">0.069</td><td class="">0.264</td><td class="">0.103</td></tr><tr class=""><th scope="row">Linköping</th><td class="best">0.233</td><td class="">0.036</td><td class="">0.018</td><td class="">0.084</td><td class="">0.227</td></tr><tr class=""><th scope="row">LIVE</th><td class="best">0.586</td><td class="">0.336</td><td class="">0.284</td><td class="">0.389</td><td class="">0.137</td></tr><tr class=""><th scope="row">What is HDR?</th><td class="best">0.853</td><td class="">0.851</td><td class="">0.817</td><td class="">0.759</td><td class="">0.831</td></tr><tr class=""><th scope="row">Ours</th><td class="best">0.830</td><td class="">0.289</td><td class="">0.448</td><td class="">0.457</td><td class="">0.191</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Predictions vs. subjective scores</h2>
+    <p class="lede">
+      Each point is one test condition. Points of the same color come from the same scene, and dashed lines are per-scene
+      linear fits. Click a plot to enlarge it; use the arrow keys to step through them.
+    </p>
+    <div class="plot-grid">
+      <div class="enc-head"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</div>
+      <div class="enc-head"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</div>
+      <div class="enc-head"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</div>
+      <div class="enc-head"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</div>
+      <div class="enc-head"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</div>
+      <div class="ds-head"><h3>LUNAM TM Image Quality Dataset</h3><cite>Krasula et al., 2016</cite></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_TMIQD.png" data-caption="IW-SSIM · LUNAM TM Image Quality Dataset · DM + PU21 (ρ = 0.746)" aria-label="Enlarge: IW-SSIM · LUNAM TM Image Quality Dataset · DM + PU21 (ρ = 0.746)"><img src="../plots/IW-SSIM_PU_TMIQD.png" alt="IW-SSIM · LUNAM TM Image Quality Dataset · DM + PU21 (ρ = 0.746)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_srgb_TMIQD.png" data-caption="IW-SSIM · LUNAM TM Image Quality Dataset · PU (ρ = 0.165)" aria-label="Enlarge: IW-SSIM · LUNAM TM Image Quality Dataset · PU (ρ = 0.165)"><img src="../plots/IW-SSIM_PU_srgb_TMIQD.png" alt="IW-SSIM · LUNAM TM Image Quality Dataset · PU (ρ = 0.165)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PQ_srgb_TMIQD.png" data-caption="IW-SSIM · LUNAM TM Image Quality Dataset · PQ (ρ = 0.069)" aria-label="Enlarge: IW-SSIM · LUNAM TM Image Quality Dataset · PQ (ρ = 0.069)"><img src="../plots/IW-SSIM_PQ_srgb_TMIQD.png" alt="IW-SSIM · LUNAM TM Image Quality Dataset · PQ (ρ = 0.069)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_mu_srgb_TMIQD.png" data-caption="IW-SSIM · LUNAM TM Image Quality Dataset · μ-law (ρ = 0.264)" aria-label="Enlarge: IW-SSIM · LUNAM TM Image Quality Dataset · μ-law (ρ = 0.264)"><img src="../plots/IW-SSIM_mu_srgb_TMIQD.png" alt="IW-SSIM · LUNAM TM Image Quality Dataset · μ-law (ρ = 0.264)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_linear_srgb_TMIQD.png" data-caption="IW-SSIM · LUNAM TM Image Quality Dataset · Linear (ρ = 0.103)" aria-label="Enlarge: IW-SSIM · LUNAM TM Image Quality Dataset · Linear (ρ = 0.103)"><img src="../plots/IW-SSIM_linear_srgb_TMIQD.png" alt="IW-SSIM · LUNAM TM Image Quality Dataset · Linear (ρ = 0.103)" loading="lazy" decoding="async"></button></div>
+      <div class="ds-head"><h3>Linköping TM HDR Video Dataset</h3><cite>Eilertsen et al., 2013</cite></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_Eilertsen.png" data-caption="IW-SSIM · Linköping TM HDR Video Dataset · DM + PU21 (ρ = 0.233)" aria-label="Enlarge: IW-SSIM · Linköping TM HDR Video Dataset · DM + PU21 (ρ = 0.233)"><img src="../plots/IW-SSIM_PU_Eilertsen.png" alt="IW-SSIM · Linköping TM HDR Video Dataset · DM + PU21 (ρ = 0.233)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_srgb_Eilertsen.png" data-caption="IW-SSIM · Linköping TM HDR Video Dataset · PU (ρ = 0.036)" aria-label="Enlarge: IW-SSIM · Linköping TM HDR Video Dataset · PU (ρ = 0.036)"><img src="../plots/IW-SSIM_PU_srgb_Eilertsen.png" alt="IW-SSIM · Linköping TM HDR Video Dataset · PU (ρ = 0.036)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PQ_srgb_Eilertsen.png" data-caption="IW-SSIM · Linköping TM HDR Video Dataset · PQ (ρ = 0.018)" aria-label="Enlarge: IW-SSIM · Linköping TM HDR Video Dataset · PQ (ρ = 0.018)"><img src="../plots/IW-SSIM_PQ_srgb_Eilertsen.png" alt="IW-SSIM · Linköping TM HDR Video Dataset · PQ (ρ = 0.018)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_mu_srgb_Eilertsen.png" data-caption="IW-SSIM · Linköping TM HDR Video Dataset · μ-law (ρ = 0.084)" aria-label="Enlarge: IW-SSIM · Linköping TM HDR Video Dataset · μ-law (ρ = 0.084)"><img src="../plots/IW-SSIM_mu_srgb_Eilertsen.png" alt="IW-SSIM · Linköping TM HDR Video Dataset · μ-law (ρ = 0.084)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_linear_srgb_Eilertsen.png" data-caption="IW-SSIM · Linköping TM HDR Video Dataset · Linear (ρ = 0.227)" aria-label="Enlarge: IW-SSIM · Linköping TM HDR Video Dataset · Linear (ρ = 0.227)"><img src="../plots/IW-SSIM_linear_srgb_Eilertsen.png" alt="IW-SSIM · Linköping TM HDR Video Dataset · Linear (ρ = 0.227)" loading="lazy" decoding="async"></button></div>
+      <div class="ds-head"><h3>LIVE TM HDR Database</h3><cite>Venkataramanan and Bovik, 2024</cite></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_LiveHDRTMO.png" data-caption="IW-SSIM · LIVE TM HDR Database · DM + PU21 (ρ = 0.586)" aria-label="Enlarge: IW-SSIM · LIVE TM HDR Database · DM + PU21 (ρ = 0.586)"><img src="../plots/IW-SSIM_PU_LiveHDRTMO.png" alt="IW-SSIM · LIVE TM HDR Database · DM + PU21 (ρ = 0.586)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_srgb_LiveHDRTMO.png" data-caption="IW-SSIM · LIVE TM HDR Database · PU (ρ = 0.336)" aria-label="Enlarge: IW-SSIM · LIVE TM HDR Database · PU (ρ = 0.336)"><img src="../plots/IW-SSIM_PU_srgb_LiveHDRTMO.png" alt="IW-SSIM · LIVE TM HDR Database · PU (ρ = 0.336)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PQ_srgb_LiveHDRTMO.png" data-caption="IW-SSIM · LIVE TM HDR Database · PQ (ρ = 0.284)" aria-label="Enlarge: IW-SSIM · LIVE TM HDR Database · PQ (ρ = 0.284)"><img src="../plots/IW-SSIM_PQ_srgb_LiveHDRTMO.png" alt="IW-SSIM · LIVE TM HDR Database · PQ (ρ = 0.284)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_mu_srgb_LiveHDRTMO.png" data-caption="IW-SSIM · LIVE TM HDR Database · μ-law (ρ = 0.389)" aria-label="Enlarge: IW-SSIM · LIVE TM HDR Database · μ-law (ρ = 0.389)"><img src="../plots/IW-SSIM_mu_srgb_LiveHDRTMO.png" alt="IW-SSIM · LIVE TM HDR Database · μ-law (ρ = 0.389)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_linear_srgb_LiveHDRTMO.png" data-caption="IW-SSIM · LIVE TM HDR Database · Linear (ρ = 0.137)" aria-label="Enlarge: IW-SSIM · LIVE TM HDR Database · Linear (ρ = 0.137)"><img src="../plots/IW-SSIM_linear_srgb_LiveHDRTMO.png" alt="IW-SSIM · LIVE TM HDR Database · Linear (ρ = 0.137)" loading="lazy" decoding="async"></button></div>
+      <div class="ds-head"><h3>What is HDR?</h3><cite>Chen et al., 2025</cite></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_WIH.png" data-caption="IW-SSIM · What is HDR? · DM + PU21 (ρ = 0.853)" aria-label="Enlarge: IW-SSIM · What is HDR? · DM + PU21 (ρ = 0.853)"><img src="../plots/IW-SSIM_PU_WIH.png" alt="IW-SSIM · What is HDR? · DM + PU21 (ρ = 0.853)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_srgb_WIH.png" data-caption="IW-SSIM · What is HDR? · PU (ρ = 0.851)" aria-label="Enlarge: IW-SSIM · What is HDR? · PU (ρ = 0.851)"><img src="../plots/IW-SSIM_PU_srgb_WIH.png" alt="IW-SSIM · What is HDR? · PU (ρ = 0.851)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PQ_srgb_WIH.png" data-caption="IW-SSIM · What is HDR? · PQ (ρ = 0.817)" aria-label="Enlarge: IW-SSIM · What is HDR? · PQ (ρ = 0.817)"><img src="../plots/IW-SSIM_PQ_srgb_WIH.png" alt="IW-SSIM · What is HDR? · PQ (ρ = 0.817)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_mu_srgb_WIH.png" data-caption="IW-SSIM · What is HDR? · μ-law (ρ = 0.759)" aria-label="Enlarge: IW-SSIM · What is HDR? · μ-law (ρ = 0.759)"><img src="../plots/IW-SSIM_mu_srgb_WIH.png" alt="IW-SSIM · What is HDR? · μ-law (ρ = 0.759)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_linear_srgb_WIH.png" data-caption="IW-SSIM · What is HDR? · Linear (ρ = 0.831)" aria-label="Enlarge: IW-SSIM · What is HDR? · Linear (ρ = 0.831)"><img src="../plots/IW-SSIM_linear_srgb_WIH.png" alt="IW-SSIM · What is HDR? · Linear (ρ = 0.831)" loading="lazy" decoding="async"></button></div>
+      <div class="ds-head"><h3>Our dataset</h3><cite>Section 4 of the paper</cite></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M4.4,0A4.4,4.4 0 1 1 -4.4,0A4.4,4.4 0 1 1 4.4,0Z" fill="var(--enc-0)"/></svg>DM + PU21</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_Ours.png" data-caption="IW-SSIM · Our dataset · DM + PU21 (ρ = 0.830)" aria-label="Enlarge: IW-SSIM · Our dataset · DM + PU21 (ρ = 0.830)"><img src="../plots/IW-SSIM_PU_Ours.png" alt="IW-SSIM · Our dataset · DM + PU21 (ρ = 0.830)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.8720000000000003,-3.8720000000000003H3.8720000000000003V3.8720000000000003H-3.8720000000000003Z" fill="var(--enc-1)"/></svg>PU</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PU_srgb_Ours.png" data-caption="IW-SSIM · Our dataset · PU (ρ = 0.289)" aria-label="Enlarge: IW-SSIM · Our dataset · PU (ρ = 0.289)"><img src="../plots/IW-SSIM_PU_srgb_Ours.png" alt="IW-SSIM · Our dataset · PU (ρ = 0.289)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.06L5.06,4.048L-5.06,4.048Z" fill="var(--enc-2)"/></svg>PQ</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_PQ_srgb_Ours.png" data-caption="IW-SSIM · Our dataset · PQ (ρ = 0.448)" aria-label="Enlarge: IW-SSIM · Our dataset · PQ (ρ = 0.448)"><img src="../plots/IW-SSIM_PQ_srgb_Ours.png" alt="IW-SSIM · Our dataset · PQ (ρ = 0.448)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,-5.28L5.28,0L0,5.28L-5.28,0Z" fill="var(--enc-3)"/></svg>μ-law</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_mu_srgb_Ours.png" data-caption="IW-SSIM · Our dataset · μ-law (ρ = 0.457)" aria-label="Enlarge: IW-SSIM · Our dataset · μ-law (ρ = 0.457)"><img src="../plots/IW-SSIM_mu_srgb_Ours.png" alt="IW-SSIM · Our dataset · μ-law (ρ = 0.457)" loading="lazy" decoding="async"></button></div>
+      <div><div class="enc-label"><svg class="swatch" width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true"><path d="M0,5.06L5.06,-4.048L-5.06,-4.048Z" fill="var(--enc-4)"/></svg>Linear</div><button type="button" class="thumb plot" data-full="../plots/IW-SSIM_linear_srgb_Ours.png" data-caption="IW-SSIM · Our dataset · Linear (ρ = 0.191)" aria-label="Enlarge: IW-SSIM · Our dataset · Linear (ρ = 0.191)"><img src="../plots/IW-SSIM_linear_srgb_Ours.png" alt="IW-SSIM · Our dataset · Linear (ρ = 0.191)" loading="lazy" decoding="async"></button></div>
+    </div>
+  </section>
+
+</div>
+<script src="../shared/lightbox.js"></script>
+</body>
+</html>

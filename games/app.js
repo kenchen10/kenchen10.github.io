@@ -1,6 +1,6 @@
 (function () {
   const CFG = Object.assign(
-    { apiUrl: '', title: 'Daily Games', minPlaysForAverage: 3, placementPoints: [3, 2, 1], minForUsual: 4, hotStreakWins: 3, minForStartRank: 8, minForRival: 5, playerTimezones: {} },
+    { apiUrl: '', title: 'Daily Games', minPlaysForAverage: 3, placementPoints: [10, 7, 5, 2, 1], minPlayersForPoints: 3, minForUsual: 4, hotStreakWins: 3, minForStartRank: 8, minForRival: 5, playerTimezones: {} },
     window.LEADERBOARD_CONFIG || {}
   );
   const API = (CFG.apiUrl || '').trim();
@@ -491,19 +491,19 @@
     });
   }
 
-  // Overall points: on every puzzle, 1st/2nd/3rd among the friends who played it score placementPoints.
-  // With a season id, that season's rules apply: its own placement points, nothing for a puzzle nobody else
-  // played, and ties on points go to the player with more wins (then the place is shared).
+  // Overall points: on every puzzle that enough friends played, the top places score placementPoints.
+  // With a season id, that season's rules apply (its own placement points and minimum players), and ties
+  // on points go to the player with more wins (then the place is shared).
   function overall(es, season) {
     const stats = {};
-    const pts = season ? seasonPoints(season) : CFG.placementPoints;
+    const { pts, min } = pointsRule(season);
     const S = (p) => (stats[p] = stats[p] || { player: p, points: 0, wins: 0, played: 0 });
     for (const list of groupBy(es, (e) => e.game + '|' + e.puzzle).values()) {
       const g = GAME_BY_ID[list[0].game];
       for (const e of rankPuzzle(list, g)) {
         const s = S(e.player);
         s.played++;
-        if (!season || list.length > 1) s.points += pts[e.rank - 1] || 0;
+        if (list.length >= min) s.points += pts[e.rank - 1] || 0;
         if (e.rank === 1 && list.length > 1) s.wins++;
       }
     }
@@ -556,10 +556,17 @@
     const cur = localDate(new Date()).slice(0, 7);
     return id > cur ? 'next' : id === cur ? 'live' : Date.now() < finalAt(id) ? 'provisional' : 'final';
   }
-  // Placement points in force that month: the latest entry of `rules` that started by then.
-  function seasonPoints(id) {
+  // Scoring in force: for a season, the latest entry of `rules` that started by that month (a season rule
+  // without minPlayers needs 2); otherwise the top-level placementPoints and minPlayersForPoints.
+  function pointsRule(id) {
+    if (!id || !SEASON) return { pts: CFG.placementPoints, min: CFG.minPlayersForPoints || 1 };
     const rule = SEASON.rules.filter((x) => x.from <= id).sort((a, b) => (a.from < b.from ? 1 : -1))[0];
-    return (rule && rule.placementPoints) || CFG.placementPoints;
+    return { pts: (rule && rule.placementPoints) || CFG.placementPoints, min: (rule && rule.minPlayers) || 2 };
+  }
+  // "1st = 10, 2nd = 7, … on every puzzle at least 3 friends played"
+  function pointsText(id) {
+    const { pts, min } = pointsRule(id);
+    return `${pts.map((v, k) => `${ordinal(k + 1)} = ${v}`).join(', ')} on every puzzle ${min > 1 ? `at least ${min} friends played` : 'among friends who played it'}`;
   }
   let seasonCache = {}; // id -> seasonData(id)
   function assignSeasons() {
@@ -1014,9 +1021,8 @@
           <td class="num strong">${s.points}</td><td class="num">${s.wins}</td><td class="num">${s.played}</td></tr>`
       )
       .join('');
-    const pts = season ? seasonPoints(season) : CFG.placementPoints;
-    const note = `Each puzzle: ${pts.map((p, i) => `${ordinal(i + 1)} = ${p}`).join(', ')} pts among friends who played it. Wins = outright or tied 1st with 2+ players.${
-      season ? ` ${seasonName(season)} rules: a puzzle nobody else played earns no points, and ties on points go to the player with more wins. Late results count until ${shortDate(graceDay(season))}.` : ''}`;
+    const note = `Points: ${pointsText(season)}. Wins = outright or tied 1st with 2+ players.${
+      season ? ` ${seasonName(season)} rules: ties on points go to the player with more wins. Late results count until ${shortDate(graceDay(season))}.` : ''}`;
     return withInfo(`<table>${head}${body}</table>`, note);
   }
 
@@ -1132,7 +1138,7 @@
     const nav = `<div class="daynav"><button data-season="${i > 0 ? ids[i - 1] : ''}" aria-label="Previous season" ${i === 0 ? 'disabled' : ''}>‹</button>
       <strong>${seasonName(id)} <span class="muted">· ${esc(seasonMonth(id, true))}</span></strong>
       <button data-season="${i < ids.length - 1 ? ids[i + 1] : ''}" aria-label="Next season" ${i === ids.length - 1 ? 'disabled' : ''}>›</button></div>
-      <p class="s-status ${st}"><span>${statusText(id)}</span> ${info(`A season is a calendar month. A puzzle belongs to the month of its own date, the same for everyone. Points: ${seasonPoints(id).map((v, k) => `${ordinal(k + 1)} = ${v}`).join(', ')} on every puzzle that two or more friends played. Ties go to the player with more wins, then the place is shared. Late results for the month count until ${shortDate(graceDay(id))}; after that they count for all time only.`)}</p>`;
+      <p class="s-status ${st}"><span>${statusText(id)}</span> ${info(`A season is a calendar month. A puzzle belongs to the month of its own date, the same for everyone. Points: ${pointsText(id)}. Ties go to the player with more wins, then the place is shared. Late results for the month count until ${shortDate(graceDay(id))}; after that they count for all time only.`)}</p>`;
     const d = seasonData(id);
     const hall = hallOfFame();
     if (!d.list.length) { lastSeasonText = ''; return nav + empty(`No results in ${seasonName(id)} yet.`) + hall; }
@@ -1398,7 +1404,7 @@
     const board = overall(es)
       .map((s) => `<tr><td class="rank">${medal(s.rank)}</td>${nameCell(s.player)}<td class="num strong">${s.points}</td><td class="num">${s.played}</td></tr>`)
       .join('');
-    const top = `<h3>Day standings ${info("Points per puzzle: 3 for 1st, 2 for 2nd, 1 for 3rd (season points skip puzzles only one person played). Hover (or tap) a result for the round-by-round details. 🔥 Hard / 🍰 Easy compares the group's average on that puzzle with the game's other puzzles.")}</h3><table><tr><th></th><th>Player</th><th class="num">Points</th><th class="num">Games</th></tr>${board}</table>`;
+    const top = `<h3>Day standings ${info(`Points: ${pointsText(null)}. Hover (or tap) a result for the round-by-round details. 🔥 Hard / 🍰 Easy compares the group's average on that puzzle with the game's other puzzles.`)}</h3><table><tr><th></th><th>Player</th><th class="num">Points</th><th class="num">Games</th></tr>${board}</table>`;
     const headline = dailyHeadline(es);
 
     const cards = GAMES.filter((g) => es.some((e) => e.game === g.id))
@@ -1711,7 +1717,7 @@
   function renderRace(es) {
     if (!es.length) return '';
     const season = rangeSeason();
-    const pts = season ? seasonPoints(season) : CFG.placementPoints;
+    const { pts, min } = pointsRule(season);
     const dayOf = (e) => (season ? e.puzzleDate : e.date); // a season runs on puzzle dates, so it starts on the 1st for everyone
     const dates = [...new Set(es.map(dayOf))].sort();
     const xs = datesBetween(dates[0], dates[dates.length - 1]);
@@ -1719,7 +1725,7 @@
     for (const list of groupBy(es, (e) => e.game + '|' + e.puzzle).values()) {
       for (const e of rankPuzzle(list, GAME_BY_ID[list[0].game])) {
         const m = (daily[e.player] = daily[e.player] || {});
-        if (season && list.length < 2) continue;
+        if (list.length < min) continue;
         m[dayOf(e)] = (m[dayOf(e)] || 0) + (pts[e.rank - 1] || 0);
       }
     }
@@ -1731,7 +1737,7 @@
     const yTicks = [];
     for (let t = 0; t <= yMax; t += step) yTicks.push(t);
     const chart = lineChart({ xs, series, yMax, yTicks, id: 'race', replay: true, label: 'Cumulative points per player over time' });
-    return `<div class="chart-head"><h3>🏁 Points race ${info(`Running total of points (${pts.join('/')} for 1st/2nd/3rd on each puzzle) over ${season ? seasonName(season) : 'the selected time range'}. Hover or tap a day for the standings then.`)}</h3>${xs.length > 1 ? '<button class="link" data-replay="race">▶ Replay</button>' : ''}</div>
+    return `<div class="chart-head"><h3>🏁 Points race ${info(`Running total of points (${pointsText(season)}) over ${season ? seasonName(season) : 'the selected time range'}. Hover or tap a day for the standings then.`)}</h3>${xs.length > 1 ? '<button class="link" data-replay="race">▶ Replay</button>' : ''}</div>
       ${legendHtml(players)}<div class="chart-wrap">${chart}</div>`;
   }
 

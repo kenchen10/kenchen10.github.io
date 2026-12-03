@@ -11,17 +11,23 @@ window.LEADERBOARD_CONFIG = {
   // selected time range are listed below everyone else.
   minPlaysForAverage: 3,
 
-  // Overall board, "Points" mode: points for 1st, 2nd, 3rd ... on each puzzle.
-  placementPoints: [3, 2, 1],
+  // Overall board, "Points" mode (Today / 7 days / 30 days / All time): points for 1st, 2nd, 3rd ... on
+  // each puzzle, given only when at least minPlayersForPoints friends played that puzzle.
+  placementPoints: [10, 7, 5, 2, 1],
+  minPlayersForPoints: 3,
 
   // Monthly seasons (see "Seasons" in README.md). Remove this block to go back to all-time boards only.
   seasons: {
     first: '2026-11',   // the month that is Season 1
     graceDays: 2,       // late results for a month's puzzles count for this many days of the next month
     minForAwards: 20,   // puzzles a friend also played needed for the performance badges (best, worst, win %, rating)
-    // Placement points by season. To change them, ADD an entry starting this month or later instead of
-    // editing an old one, so finished seasons keep the points they were played under.
-    rules: [{ from: '2026-11', placementPoints: [3, 2, 1] }],
+    // Placement points by season, and how many friends must play a puzzle for it to score (2 if left out).
+    // To change them, ADD an entry starting this month or later instead of editing an old one, so finished
+    // seasons keep the points they were played under.
+    rules: [
+      { from: '2026-11', placementPoints: [3, 2, 1] },
+      { from: '2026-12', placementPoints: [10, 7, 5, 2, 1], minPlayers: 3 },
+    ],
   },
 
   // Profile "form" and the 🍀/☁️ marks compare a result with that player's own earlier results in the

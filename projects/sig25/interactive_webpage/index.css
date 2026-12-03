@@ -1,93 +1,91 @@
-html {
-    display: table;
-    margin: auto;
+@font-face {
+  font-family: 'Fontin'; font-style: normal; font-weight: 400; font-display: swap;
+  src: local('Fontin'), url('https://fonts.cdnfonts.com/s/25230/Fontin-Regular.woff') format('woff');
+}
+@font-face {
+  font-family: 'Fontin'; font-style: italic; font-weight: 400; font-display: swap;
+  src: local('Fontin'), url('https://fonts.cdnfonts.com/s/25230/Fontin-Italic.woff') format('woff');
+}
+@font-face {
+  font-family: 'Fontin'; font-style: normal; font-weight: 700; font-display: swap;
+  src: local('Fontin'), url('https://fonts.cdnfonts.com/s/25230/Fontin-Bold.woff') format('woff');
 }
 
+:root {
+  --surface: #ffffff;
+  --panel: #f7f7f7;
+  --ink: #191919;
+  --ink-2: #666666;
+  --rule: rgba(0, 0, 0, 0.12);
+  --hover: #eef3fb;
+  --link: #1a73e8;
+  --link-hover: #155ab6;
+  --frame: #111111;
+}
+
+* { box-sizing: border-box; }
 body {
-    padding-top: 10px;
-    font-family: 'Fontin';
-    font-size: 15px;
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Fontin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
 }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--link-hover); text-decoration: underline; }
 
-#summary {
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 140px;
+.page { max-width: 1180px; margin: 0 auto; padding: 36px 24px 72px; }
+
+/* ---------- header ---------- */
+header { border-bottom: 1px solid var(--rule); padding-bottom: 18px; margin-bottom: 20px; }
+.kicker { margin: 0; font-size: 15px; font-style: italic; color: var(--ink-2); }
+h1 { margin: 0; font-size: 40px; line-height: 1.1; }
+.subtitle { margin: 4px 0 14px; font-size: 20px; color: var(--ink-2); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 3px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; }
+.links a:hover { background: var(--hover); text-decoration: none; }
+
+.intro { margin: 0 0 14px; max-width: 78ch; }
+.notice {
+  margin: 0 0 28px; padding: 10px 14px; max-width: 78ch;
+  background: #fff8e6; border: 1px solid #f0dca8; border-radius: 8px; font-size: 15px;
 }
+.notice code { font-size: 13px; background: rgba(0,0,0,0.05); padding: 1px 4px; border-radius: 4px; }
 
-img {
-    max-width: 100%;
+/* ---------- explorer: controls + model plot ---------- */
+.explorer { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; margin-bottom: 32px; }
+.controls { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 6px 18px 16px; }
+fieldset { border: 0; margin: 0; padding: 12px 0 0; }
+fieldset + fieldset { border-top: 1px solid var(--rule); margin-top: 12px; }
+legend { padding: 0; margin-bottom: 8px; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-2); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills input { position: absolute; opacity: 0; pointer-events: none; }
+.pills label {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; cursor: pointer; user-select: none;
+  background: var(--surface); border: 1px solid var(--rule); font-size: 15px; line-height: 1.3;
+  transition: background .12s, color .12s, border-color .12s;
 }
+.pills label:hover { background: var(--hover); }
+.pills input:checked + label { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pills input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px; }
 
-.row {
-    display: flex;
-}
+.model-plot { margin: 0; }
+.model-plot img { display: block; width: 100%; height: auto; aspect-ratio: 1300 / 1000; }
+.model-plot figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
 
-.column {
-    flex: 45%;
-    padding: 5px;
-}
+/* ---------- reference vs test ---------- */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel { margin: 0; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.panel-head h2 { margin: 0; font-size: 22px; }
+.specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.specs li { font-size: 14px; padding: 1px 9px; border-radius: 999px; background: var(--panel); border: 1px solid var(--rule); }
+.frame { background: var(--frame); border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: contain; dynamic-range-limit: no-limit; }
+.mirror { transform: scaleX(-1); }
 
-#test {
-    -webkit-transform: scaleX(-1);
-    transform: scaleX(-1);
-}
-
-.Button:hover {
-    box-shadow: 0 5px 20px 0 rgba(0,0,0,0.24), 0 17px 70px 0 rgba(0,0,0,0.19);
-    cursor: pointer;
-}
-
-#captionTitle {
-    text-align: center;
-    font-weight: 800;
-    font-size: 18px;
-}
-
-#caption {
-    text-align: center;
-    font-weight: 400;
-}
-
-#captionTestTMO {
-    text-align: center;
-    font-weight: 400;
-}
-
-
-#captionTestL {
-    text-align: center;
-    font-weight: 400;
-}
-
-#captionTestC {
-    text-align: center;
-    font-weight: 400;
-}
-
-#plot {
-    width: 100%;
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.ButtonState{
-    display:none
-}
-
-.Button{
-    display: inline-block;
-    padding: 0.3em 0.4em;
-    font-size: small;
-    font-weight: 700;
-    line-height: 1;
-    background: rgb(224, 224, 224);
-    border-radius: 0.3rem;
-    border: none;
-}
-
-.ButtonState:checked + .Button{
-    background:rgb(245, 245, 245);
+@media (max-width: 860px) {
+  .explorer, .compare { grid-template-columns: 1fr; }
+  h1 { font-size: 32px; }
 }

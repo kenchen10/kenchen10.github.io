@@ -1,413 +1,113 @@
-
-    <!DOCTYPE html>
-    <html>
-    <head>
-    <meta charset="utf-8">
-
-    <link rel="stylesheet"
-    href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
-
-    <style>
-    html {
-        scroll-behavior: smooth;
-    }
-    body {
-        margin: 0;
-        padding: 20px;
-        font-family: 'LinBiolinum', system-ui, -apple-system, sans-serif;
-    }
-    .dataTables_wrapper {
-        width: 100%;
-    }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    th, td {
-        padding: 6px 8px;
-        font-size: 12px;
-        word-wrap: break-word;
-        border-bottom: 1px solid rgba(0,0,0,0.15);
-        text-align: center;
-        vertical-align: middle;
-    }
-    td:first-child, th:first-child {
-        text-align: left;
-    }
-    #results {
-        table-layout: fixed;
-        width: 100%;      /* required for fixed layout to take effect */
-    }
-
-    #results th:nth-child(5n+1),
-    #results td:nth-child(5n+1) {
-        border-right: 2px solid #000;
-    }
-
-    @font-face {
-        font-family: 'LinBiolinum';
-        src: url('../fonts/LinBiolinum_R.otf') format('opentype');
-        font-weight: 400;
-        font-style: normal;
-        font-display: swap;
-    }
-
-    @font-face {
-        font-family: 'LinBiolinum';
-        src: url('../fonts/LinBiolinum_B.otf') format('opentype');
-        font-weight: 700;
-        font-style: normal;
-    }
-
-    @font-face {
-        font-family: 'LinBiolinum';
-        src: url('../fonts/LinBiolinum_RI.otf') format('opentype');
-        font-weight: 400;
-        font-style: italic;
-    }
-    hr {
-        border: none;
-        height: 1px;
-        background: rgba(0,0,0,0.25);
-        margin: 24px 0;
-    }
-    a {
-        color: #1a73e8; /* your custom color */
-        text-decoration: none; /* optional: remove underline */
-    }
-
-    /* Hover / focus color */
-    a:hover,
-    a:focus {
-        color: #155ab6; /* slightly darker or different on hover */
-    }
-
-    /* Do NOT change color on visited or active */
-    a:visited,
-    a:active {
-        color: #1a73e8;  /* same as normal color */
-    }
-    .stimuli-grid {
-        display: grid;
-        grid-template-columns: 100px repeat(5, 1fr); /* label + images */
-        gap: 10px;
-        align-items: center;
-        max-width: 1200px;
-        margin: 0 auto 32px auto;
-    }
-
-    .stimuli-grid .col-label {
-        text-align: center;
-        font-weight: 600;
-    }
-
-    .stimuli-grid .row-label {
-        text-align: right;
-        padding-right: 8px;
-        font-weight: 600;
-    }
-
-    .stimuli-grid img {
-        width: 100%;
-        height: auto;
-    }
-
-    .figure-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr); /* adjust */
-        gap: 8px;
-        align-items: start;   /* IMPORTANT */
-    }
-
-    .figure-grid figure {
-        margin: 0;
-    }
-    .page {
-        max-width: 1200px;   /* adjust for your layout */
-        margin: 0 auto;      /* centers horizontally */
-        padding: 16px;
-    }
-
-    </style>
-    <body>
-    <div class="page">
-    
-        <hr>
-        <h2 id="stimuli">Type <a href="../index.html">[⬅]</a></h2>
-        <hr>
-    
-
-        <h3>Illumination vs. Reflectance:</h2>
-        
-    
-
-            <div style="display: flex; justify-content: center; align-items: center;">
-            <div class="figure-grid">
-        
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.6,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.6, 0.6)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.733,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.6, 0.733)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.867,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.6, 0.867)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=1,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.6, 1)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=1.133,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.6, 1.133)</figcaption>
-                </figure>
-            
-
-            </div>
-            </div>
-        
-
-            <div style="display: flex; justify-content: center; align-items: center;">
-            <div class="figure-grid">
-        
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.6,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.7, 0.6)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.733,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.7, 0.733)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.867,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.7, 0.867)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=1,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.7, 1)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=1.133,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.7, 1.133)</figcaption>
-                </figure>
-            
-
-            </div>
-            </div>
-        
-
-            <div style="display: flex; justify-content: center; align-items: center;">
-            <div class="figure-grid">
-        
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.6,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.8, 0.6)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.733,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.8, 0.733)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.867,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.8, 0.867)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=1,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.8, 1)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=1.133,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.8, 1.133)</figcaption>
-                </figure>
-            
-
-            </div>
-            </div>
-        
-
-            <div style="display: flex; justify-content: center; align-items: center;">
-            <div class="figure-grid">
-        
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.6,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.9, 0.6)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.733,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.9, 0.733)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.867,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.9, 0.867)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=1,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.9, 1)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=1.133,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(0.9, 1.133)</figcaption>
-                </figure>
-            
-
-            </div>
-            </div>
-        
-
-            <div style="display: flex; justify-content: center; align-items: center;">
-            <div class="figure-grid">
-        
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.6,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(1, 0.6)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.733,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(1, 0.733)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.867,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(1, 0.867)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=1,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(1, 1)</figcaption>
-                </figure>
-            
-
-                <figure style="margin:5px;">               
-                    <img style="width:100%" src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=1.133,m1=FFTMI,m2=FFTMI Large.jpeg">
-                    <figcaption style="text-align:center">(1, 1.133)</figcaption>
-                </figure>
-            
-
-            </div>
-            </div>
-        
-
-        <br><br>
-        <h3>Metric Optimization:</h2>
-        <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin: 12px 0;">
-    
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=FSITM Large.jpeg">
-                <figcaption style="text-align:center">FSITM</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=TMQI Large.jpeg">
-                <figcaption style="text-align:center">TMQI</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=HDRVDP3_civdm Large.jpeg">
-                <figcaption style="text-align:center">CIVDM</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=TMQI Large.jpeg">
-                <figcaption style="text-align:center">|ColorVideoVDP - TMQI|</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=cvvdp Large.jpeg">
-                <figcaption style="text-align:center">ColorVideoVDP</figcaption>
-            </figure>
-        
-
-                </div>
-                <div class="figure-grid">
-            
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=FSITM Large.jpeg">
-                <figcaption style="text-align:center">|ColorVideoVDP - FSITM|</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=FSITM,m2=TMQI Large.jpeg">
-                <figcaption style="text-align:center">|FSITM - TMQI|</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=HDRVDP3_civdm Large.jpeg">
-                <figcaption style="text-align:center">|ColorVideoVDP - CIVDM|</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=HDRVDP3_civdm,m2=TMQI Large.jpeg">
-                <figcaption style="text-align:center">|CIVDM - TMQI|</figcaption>
-            </figure>
-        
-
-            <figure style="margin:5px">
-                <img style="width:100%" src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=HDRVDP3_civdm,m2=FSITM Large.jpeg">
-                <figcaption style="text-align:center">|CIVDM - FSITM|</figcaption>
-            </figure>
-        
-
-        </div>
-    
-
-        <br><br>
-    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type: User Study Stimuli · Adapting Quality Metrics to Tone Mapping</title>
+<link rel="stylesheet" href="../shared/subpage.css">
+</head>
+<body>
+<div class="page">
+
+  <nav class="topnav" aria-label="Scenes">
+    <a href="../index.html">← Supplementary results</a>
+    <ul class="scene-nav">
+      <li><a href="Anime2.html">Anime</a></li>
+      <li><a href="Bloom.html">Bloom</a></li>
+      <li><a href="Castle.html">College</a></li>
+      <li><a href="Glade.html">Glade</a></li>
+      <li><a href="Lounge.html">Lounge</a></li>
+      <li><a href="Meridian.html">Man</a></li>
+      <li><a href="Rushmore.html">Rushmore</a></li>
+      <li><a href="Showgirl.html">Woman</a></li>
+      <li><a href="Snow.html">Snow</a></li>
+      <li><a href="Toys.html">Toys</a></li>
+      <li><a href="Type.html" aria-current="page">Type</a></li>
+      <li><a href="Water.html">Water</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1><span class="kicker">User study stimuli</span>Type</h1>
+    <div class="prevnext">
+      <a href="Toys.html">← Toys</a>
+      <a href="Water.html">Water →</a>
     </div>
-    </body>
-    </html>
-    
+  </header>
+
+  <section>
+    <h2>Illumination vs. reflectance <span class="ref">Section 4.2</span></h2>
+    <p class="lede">
+      The image is split into illumination and reflectance layers with a bilateral filter, and a contrast
+      gamma is applied to each. Illumination contrast increases from top to bottom; reflectance contrast increases from
+      left to right. γ<sub>r</sub> = 1.133 enhances detail. Click any image to enlarge it.
+    </p>
+    <div class="matrix">
+      <div class="axis-x">Reflectance contrast, γ<sub>r</sub> →</div>
+      <div class="axis-y">← Illumination contrast, γ<sub>i</sub></div>
+      <div class="corner"></div>
+      <div class="col-head">0.6</div>
+      <div class="col-head">0.733</div>
+      <div class="col-head">0.867</div>
+      <div class="col-head">1</div>
+      <div class="col-head">1.133</div>
+      <div class="row-head">0.6</div>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.6, γr = 0.6" aria-label="Enlarge: Type: γi = 0.6, γr = 0.6"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.6, γr = 0.6" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.6, γr = 0.733" aria-label="Enlarge: Type: γi = 0.6, γr = 0.733"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.6, γr = 0.733" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.6, γr = 0.867" aria-label="Enlarge: Type: γi = 0.6, γr = 0.867"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.6, γr = 0.867" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.6, γr = 1" aria-label="Enlarge: Type: γi = 0.6, γr = 1"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.6, γr = 1" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.6, γr = 1.133" aria-label="Enlarge: Type: γi = 0.6, γr = 1.133"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.6,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.6, γr = 1.133" loading="lazy" decoding="async"></button>
+      <div class="row-head">0.7</div>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.7, γr = 0.6" aria-label="Enlarge: Type: γi = 0.7, γr = 0.6"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.7, γr = 0.6" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.7, γr = 0.733" aria-label="Enlarge: Type: γi = 0.7, γr = 0.733"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.7, γr = 0.733" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.7, γr = 0.867" aria-label="Enlarge: Type: γi = 0.7, γr = 0.867"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.7, γr = 0.867" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.7, γr = 1" aria-label="Enlarge: Type: γi = 0.7, γr = 1"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.7, γr = 1" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.7, γr = 1.133" aria-label="Enlarge: Type: γi = 0.7, γr = 1.133"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.7,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.7, γr = 1.133" loading="lazy" decoding="async"></button>
+      <div class="row-head">0.8</div>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.8, γr = 0.6" aria-label="Enlarge: Type: γi = 0.8, γr = 0.6"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.8, γr = 0.6" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.8, γr = 0.733" aria-label="Enlarge: Type: γi = 0.8, γr = 0.733"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.8, γr = 0.733" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.8, γr = 0.867" aria-label="Enlarge: Type: γi = 0.8, γr = 0.867"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.8, γr = 0.867" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.8, γr = 1" aria-label="Enlarge: Type: γi = 0.8, γr = 1"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.8, γr = 1" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.8, γr = 1.133" aria-label="Enlarge: Type: γi = 0.8, γr = 1.133"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.8,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.8, γr = 1.133" loading="lazy" decoding="async"></button>
+      <div class="row-head">0.9</div>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.9, γr = 0.6" aria-label="Enlarge: Type: γi = 0.9, γr = 0.6"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.9, γr = 0.6" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.9, γr = 0.733" aria-label="Enlarge: Type: γi = 0.9, γr = 0.733"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.9, γr = 0.733" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.9, γr = 0.867" aria-label="Enlarge: Type: γi = 0.9, γr = 0.867"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.9, γr = 0.867" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.9, γr = 1" aria-label="Enlarge: Type: γi = 0.9, γr = 1"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.9, γr = 1" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 0.9, γr = 1.133" aria-label="Enlarge: Type: γi = 0.9, γr = 1.133"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=0.9,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 0.9, γr = 1.133" loading="lazy" decoding="async"></button>
+      <div class="row-head">1</div>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 1, γr = 0.6" aria-label="Enlarge: Type: γi = 1, γr = 0.6"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.6,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 1, γr = 0.6" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 1, γr = 0.733" aria-label="Enlarge: Type: γi = 1, γr = 0.733"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.733,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 1, γr = 0.733" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 1, γr = 0.867" aria-label="Enlarge: Type: γi = 1, γr = 0.867"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=0.867,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 1, γr = 0.867" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 1, γr = 1" aria-label="Enlarge: Type: γi = 1, γr = 1"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=1,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 1, γr = 1" loading="lazy" decoding="async"></button>
+      <button type="button" class="thumb" data-full="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" data-caption="Type: γi = 1, γr = 1.133" aria-label="Enlarge: Type: γi = 1, γr = 1.133"><img src="../tmo_images/illumination_vs_reflectance/img=Type,method=durand2002,g_base=1,g_deta=1.133,m1=FFTMI,m2=FFTMI%20Large.jpeg" alt="Type: γi = 1, γr = 1.133" loading="lazy" decoding="async"></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Metric optimization <span class="ref">Section 4.3</span></h2>
+    <p class="lede">
+      Tone-mapping parameters (exposure, contrast and clipping range) optimized with quality metrics.
+    </p>
+    <h3>Maximizing a single metric</h3>
+    <div class="gallery" style="--cols: 6">
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=TMQI%20Large.jpeg" data-caption="Type: optimized for TMQI" aria-label="Enlarge: Type: optimized for TMQI"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=TMQI%20Large.jpeg" alt="Type: optimized for TMQI" loading="lazy" decoding="async"></button><figcaption>TMQI</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=FSITM%20Large.jpeg" data-caption="Type: optimized for FSITM" aria-label="Enlarge: Type: optimized for FSITM"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=FSITM%20Large.jpeg" alt="Type: optimized for FSITM" loading="lazy" decoding="async"></button><figcaption>FSITM</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=HDRVDP3_civdm%20Large.jpeg" data-caption="Type: optimized for CIVDM" aria-label="Enlarge: Type: optimized for CIVDM"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=HDRVDP3_civdm%20Large.jpeg" alt="Type: optimized for CIVDM" loading="lazy" decoding="async"></button><figcaption>CIVDM</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=cvvdp%20Large.jpeg" data-caption="Type: optimized for ColorVideoVDP" aria-label="Enlarge: Type: optimized for ColorVideoVDP"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=NA,m2=cvvdp%20Large.jpeg" alt="Type: optimized for ColorVideoVDP" loading="lazy" decoding="async"></button><figcaption>ColorVideoVDP</figcaption></figure>
+    </div>
+    <h3>MAD competition between metric pairs</h3>
+    <div class="gallery" style="--cols: 6">
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=TMQI%20Large.jpeg" data-caption="Type: MAD competition, ColorVideoVDP vs. TMQI" aria-label="Enlarge: Type: MAD competition, ColorVideoVDP vs. TMQI"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=TMQI%20Large.jpeg" alt="Type: MAD competition, ColorVideoVDP vs. TMQI" loading="lazy" decoding="async"></button><figcaption>ColorVideoVDP <span class="vs">vs.</span> TMQI</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=FSITM%20Large.jpeg" data-caption="Type: MAD competition, ColorVideoVDP vs. FSITM" aria-label="Enlarge: Type: MAD competition, ColorVideoVDP vs. FSITM"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=FSITM%20Large.jpeg" alt="Type: MAD competition, ColorVideoVDP vs. FSITM" loading="lazy" decoding="async"></button><figcaption>ColorVideoVDP <span class="vs">vs.</span> FSITM</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=FSITM,m2=TMQI%20Large.jpeg" data-caption="Type: MAD competition, FSITM vs. TMQI" aria-label="Enlarge: Type: MAD competition, FSITM vs. TMQI"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=FSITM,m2=TMQI%20Large.jpeg" alt="Type: MAD competition, FSITM vs. TMQI" loading="lazy" decoding="async"></button><figcaption>FSITM <span class="vs">vs.</span> TMQI</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=HDRVDP3_civdm%20Large.jpeg" data-caption="Type: MAD competition, ColorVideoVDP vs. CIVDM" aria-label="Enlarge: Type: MAD competition, ColorVideoVDP vs. CIVDM"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=cvvdp,m2=HDRVDP3_civdm%20Large.jpeg" alt="Type: MAD competition, ColorVideoVDP vs. CIVDM" loading="lazy" decoding="async"></button><figcaption>ColorVideoVDP <span class="vs">vs.</span> CIVDM</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=HDRVDP3_civdm,m2=TMQI%20Large.jpeg" data-caption="Type: MAD competition, CIVDM vs. TMQI" aria-label="Enlarge: Type: MAD competition, CIVDM vs. TMQI"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=HDRVDP3_civdm,m2=TMQI%20Large.jpeg" alt="Type: MAD competition, CIVDM vs. TMQI" loading="lazy" decoding="async"></button><figcaption>CIVDM <span class="vs">vs.</span> TMQI</figcaption></figure>
+      <figure><button type="button" class="thumb" data-full="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=HDRVDP3_civdm,m2=FSITM%20Large.jpeg" data-caption="Type: MAD competition, CIVDM vs. FSITM" aria-label="Enlarge: Type: MAD competition, CIVDM vs. FSITM"><img src="../tmo_images/metric_optimization/img=Type,method=metric,g_base=1,g_deta=1,m1=HDRVDP3_civdm,m2=FSITM%20Large.jpeg" alt="Type: MAD competition, CIVDM vs. FSITM" loading="lazy" decoding="async"></button><figcaption>CIVDM <span class="vs">vs.</span> FSITM</figcaption></figure>
+    </div>
+  </section>
+
+</div>
+<script src="../shared/lightbox.js"></script>
+</body>
+</html>
